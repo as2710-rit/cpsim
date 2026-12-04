@@ -20,10 +20,39 @@
   --reroute: #FFB547;  /* rerouted ships, Brent price */
   --blocked: #FF5C6C;  /* held / blocked */
   --busier: #A3B6FF;   /* Cape of Good Hope, routes that gain */
+  --soft: #C9D5E3;     /* secondary text */
+  --field: #0B1A2D;    /* inputs, bar tracks */
+  --hover: rgba(255,255,255,0.03);
+  --on-accent: #04221B;
+  --on-blocked: #2A0509;
+  --tint-flow: rgba(79,227,193,0.10);
+  --tint-blocked: rgba(255,92,108,0.16);
+  --tint-reroute: rgba(255,181,71,0.14);
   --display: 'Archivo', 'Arial Narrow', sans-serif;
   --body: 'IBM Plex Sans', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --sea: #E3EDF6;
+  --land: #F6F5F1;
+  --panel: rgba(255, 255, 255, 0.92);
+  --line: #D2DBE5;
+  --ink: #142033;
+  --muted: #5B6B80;
+  --flow: #0E9F80;
+  --reroute: #C77400;
+  --blocked: #D7334A;
+  --busier: #4F63D6;
+  --soft: #33445A;
+  --field: #EEF2F7;
+  --hover: rgba(20,32,51,0.04);
+  --on-accent: #FFFFFF;
+  --on-blocked: #FFFFFF;
+  --tint-flow: rgba(14,159,128,0.10);
+  --tint-blocked: rgba(215,51,74,0.10);
+  --tint-reroute: rgba(199,116,0,0.12);
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; background: var(--sea); color: var(--ink); font-family: var(--body); overflow: hidden; }
@@ -31,7 +60,7 @@ html, body { height: 100%; margin: 0; background: var(--sea); color: var(--ink);
 #stage { position: relative; width: 1600px; height: 900px; transform-origin: center center; flex: none; }
 #map { position: absolute; inset: 0; }
 .panel { position: absolute; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; backdrop-filter: blur(6px); }
-#left { left: 16px; top: 16px; width: 372px; bottom: 16px; padding: 18px 20px 14px; display: flex; flex-direction: column; gap: 10px; }
+#left { left: 16px; top: 16px; width: 372px; bottom: 16px; overflow: hidden; padding: 18px 20px 14px; display: flex; flex-direction: column; gap: 10px; }
 #right { right: 16px; top: 16px; width: 296px; bottom: 16px; padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 11px; }
 #bottom { left: 404px; right: 328px; bottom: 16px; height: 226px; padding: 12px 14px 8px; display: flex; gap: 16px; }
 h1 { font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 34px; line-height: 0.98; letter-spacing: 0.01em; margin: 0; text-transform: uppercase; text-wrap: balance; }
@@ -40,62 +69,35 @@ h1 { font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size
 .presets { display: flex; flex-direction: column; gap: 5px; }
 .preset { all: unset; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; font-size: 14px; }
 .preset span { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
-.preset:hover { border-color: #3B5677; background: rgba(255,255,255,0.03); }
-.preset.on { border-color: var(--flow); background: rgba(79,227,193,0.08); }
+.preset:hover { border-color: var(--muted); background: var(--hover); }
+.preset.on { border-color: var(--flow); background: var(--tint-flow); }
 .preset:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--reroute); outline-offset: 2px; }
 .seg { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
 .seg button { all: unset; cursor: pointer; text-align: center; font-size: 12px; padding: 7px 1px; border-left: 1px solid var(--line); }
 .seg button:first-child { border-left: none; }
-.seg button.on { background: var(--flow); color: #04221B; font-weight: 600; }
-select { width: 100%; background: #0B1A2D; color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 7px 8px; font: 14px var(--body); }
+.seg button.on { background: var(--flow); color: var(--on-accent); font-weight: 600; }
+select { width: 100%; background: var(--field); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 7px 8px; font: 14px var(--body); }
 .slider { display: grid; grid-template-columns: 1fr 64px; align-items: center; gap: 10px; }
 .slider output { font-family: var(--mono); font-size: 13px; text-align: right; }
 input[type=range] { width: 100%; accent-color: var(--flow); }
 .custom { display: flex; flex-direction: column; gap: 7px; }
-.run { display: flex; gap: 8px; }
+.run { display: flex; gap: 6px; }
+.run .btn { padding: 10px 9px; }
 .btn { all: unset; cursor: pointer; text-align: center; padding: 10px 12px; border-radius: 8px; font-family: var(--display); font-stretch: 85%; font-weight: 700; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--line); }
-#go { flex: 1; background: var(--blocked); color: #2A0509; border-color: var(--blocked); }
+#go { flex: 1; background: var(--blocked); color: var(--on-blocked); border-color: var(--blocked); }
 #go.paused { background: transparent; color: var(--blocked); }
+#theme { min-width: 52px; font-size: 13px; }
 #speed { min-width: 44px; font-family: var(--mono); font-stretch: 100%; }
-/* Light theme, matched by eye to the screenshot on slide 15. Canvas colours are mapped in the script. */
-html.light {
-  --sea: #EEF2F5; --land: #F9F8F3; --panel: rgba(255,255,255,0.95); --line: #D5DAE0; --ink: #1C2533; --muted: #667182;
-  --flow: #2F6DB5; --reroute: #C26A17; --blocked: #8C1D4F; --busier: #23845F; color-scheme: light;
-}
-.light .preset:hover { border-color: #9AAFC9; background: rgba(0,0,0,0.02); }
-.light .preset.on { border-color: var(--flow); background: rgba(47,109,181,0.10); }
-.light .seg button.on { background: var(--flow); color: #fff; }
-.light select { background: #fff; }
-.light #go { color: #fff; }
-.light #go.paused { color: var(--blocked); }
-.light .analog, .light .why { color: #3A4556; }
-.light .cp .bar { background: #E6EAEF; }
-.light .state.calm { background: rgba(47,109,181,0.10); }
-.light .state.hit { background: rgba(140,29,79,0.10); }
-.light .state.after { background: rgba(194,106,23,0.12); }
-/* Phones and narrow windows: drop the fixed 1600x900 stage and stack everything in one scrolling column. */
-@media (max-width: 900px), (max-aspect-ratio: 1/1) {
-  html, body { height: auto; overflow: auto; }
-  #wrap { position: static; display: block; }
-  #stage { width: auto; height: auto; transform: none; display: flex; flex-direction: column; gap: 10px; padding-bottom: 10px; }
-  /* cover crops the empty sea at the sides (behind the desktop panels), so the map stays readable */
-  #map { position: sticky; top: 0; z-index: 2; display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; max-height: 45vh; object-fit: cover; }
-  #left, #right, #bottom { position: static; width: auto; height: auto; margin: 0 8px; }
-  #bottom { flex-direction: column; }
-  .chart { flex: none; height: 220px; }
-  .run { order: -1; } /* Trigger button sits right under the map */
-}
-@media (max-width: 900px) and (orientation: landscape) { #map { position: static; max-height: none; } }
-.analog { border-left: 3px solid var(--reroute); padding: 2px 0 2px 12px; font-size: 12.5px; line-height: 1.4; color: #C9D5E3; }
+.analog { border-left: 3px solid var(--reroute); padding: 2px 0 2px 12px; font-size: 12.5px; line-height: 1.4; color: var(--soft); }
 .analog b { color: var(--ink); font-weight: 600; }
 .foot { margin-top: auto; font-size: 11.5px; line-height: 1.4; color: var(--muted); }
 .clock { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .clock .wk { font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 38px; line-height: 1; white-space: nowrap; }
 .clock .ctx { font-size: 12.5px; color: var(--muted); text-align: right; white-space: nowrap; }
 .state { font-family: var(--display); font-stretch: 85%; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 8px; border-radius: 5px; align-self: flex-start; }
-.state.calm { background: rgba(79,227,193,0.12); color: var(--flow); }
-.state.hit { background: rgba(255,92,108,0.16); color: var(--blocked); }
-.state.after { background: rgba(255,181,71,0.14); color: var(--reroute); }
+.state.calm { background: var(--tint-flow); color: var(--flow); }
+.state.hit { background: var(--tint-blocked); color: var(--blocked); }
+.state.after { background: var(--tint-reroute); color: var(--reroute); }
 .brent { border-top: 1px solid var(--line); padding-top: 12px; }
 .brent .big { font-family: var(--mono); font-weight: 600; font-size: 40px; line-height: 1; color: var(--reroute); font-variant-numeric: tabular-nums; }
 .brent .chg { font-family: var(--mono); font-size: 15px; margin-top: 6px; }
@@ -104,17 +106,30 @@ html.light {
 .cp { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: baseline; }
 .cp .nm { font-size: 14px; }
 .cp .v { font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums; }
-.cp .bar { grid-column: 1 / -1; height: 6px; background: #12233A; border-radius: 3px; position: relative; overflow: hidden; }
+.cp .bar { grid-column: 1 / -1; height: 6px; background: var(--field); border-radius: 3px; position: relative; overflow: hidden; }
 .cp .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
 .cp .bar u { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--muted); left: 50%; }
 .held { border-top: 1px solid var(--line); padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
 .held b { font-family: var(--mono); font-size: 22px; color: var(--blocked); }
-.why { border-top: 1px solid var(--line); padding-top: 12px; font-size: 13px; line-height: 1.45; color: #C9D5E3; display: flex; flex-direction: column; gap: 6px; }
+.why { border-top: 1px solid var(--line); padding-top: 12px; font-size: 13px; line-height: 1.45; color: var(--soft); display: flex; flex-direction: column; gap: 6px; }
 .why p { margin: 0; } .why b { color: var(--ink); font-weight: 600; }
 .legend { margin-top: auto; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--muted); }
 .legend span { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 8px; vertical-align: middle; }
 .chart { flex: 1; position: relative; }
 .chart canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Phones and narrow windows: stack the panels and let the page scroll instead of shrinking the 1600x900 stage */
+@media (max-width: 820px) {
+  html, body { overflow: auto; height: auto; }
+  #wrap { position: static; display: block; }
+  #stage { width: auto; height: auto; transform: none !important; display: flex; flex-direction: column; gap: 12px; padding: 12px; }
+  #map { position: relative; width: 100%; height: auto; border-radius: 10px; order: 2; }
+  .panel { position: static; width: auto !important; height: auto !important; backdrop-filter: none; }
+  #left { order: 1; } #right { order: 3; } #bottom { order: 4; }
+  #bottom { flex-direction: column; padding: 12px; }
+  .chart { flex: none; height: 230px; }
+  .legend, .foot { margin-top: 8px; }
+  h1 { font-size: 30px; }
+}
 @media (prefers-reduced-motion: reduce) { .preset, .btn { transition: none; } }
 </style>
 </head>
@@ -150,7 +165,7 @@ html.light {
       <button class="btn" id="go">Trigger event</button>
       <button class="btn" id="reset">Reset</button>
       <button class="btn" id="speed" aria-label="Playback speed">1×</button>
-      <button class="btn" id="theme" aria-label="Switch to light theme">Light</button>
+      <button class="btn" id="theme" aria-label="Switch light or dark theme">Light</button>
     </div>
     <div class="analog" id="analog"></div>
     <p class="foot">Illustrative model, not a forecast. Regression fitted on 12 real shocks, 2019–2026. Source: International Monetary Fund, PortWatch; U.S. EIA. Weekly figures and the model are our own calculations.</p>
@@ -293,14 +308,41 @@ function olsPath(s, L, n) {
 }
 function at(arr, t) { // linear interpolation on fractional week
   const x = Math.min(Math.max(t - WEEKS0, 0), arr.length - 1);
-  const i = Math.floor(x), f = x - i;
+  const i = Math.floor(x), f = t < 0 ? 0 : x - i;   // nothing changes before the event starts
   return i + 1 < arr.length ? arr[i] * (1 - f) + arr[i + 1] * f : arr[i];
 }
 
+// ---------- Theme ----------
+const THEMES = {
+  dark:  { flow: '#4FE3C1', reroute: '#FFB547', blocked: '#FF5C6C', busier: '#A3B6FF', ink: '#E6EDF5', muted: '#8DA1B9', soft: '#C9D5E3',
+           sea0: '#0B1B30', sea1: '#050D18', land: '#142338', landEdge: '#27425F', grid: '#8DA1B9', node: 'rgba(6,16,29,0.85)', bg: '#06101D',
+           onBlocked: '#2A0509', t2: '#F2F7FA', t3: '#7FD0FF', t4: '#C8F27A', gridA: 0.13, mapGridA: 0.07 },
+  light: { flow: '#0E9F80', reroute: '#C77400', blocked: '#D7334A', busier: '#4F63D6', ink: '#142033', muted: '#5B6B80', soft: '#33445A',
+           sea0: '#E8F0F8', sea1: '#D3E1EE', land: '#F6F5F1', landEdge: '#B4C2D0', grid: '#5B6B80', node: 'rgba(255,255,255,0.94)', bg: '#FFFFFF',
+           onBlocked: '#FFFFFF', t2: '#142033', t3: '#1F7FC4', t4: '#5E8F00', gridA: 0.18, mapGridA: 0.10 }
+};
+let PAL = THEMES.dark;
+function A(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
+function setTheme(name) {
+  PAL = THEMES[name] || THEMES.dark;
+  document.documentElement.setAttribute('data-theme', name === 'light' ? 'light' : 'dark');
+  const b = document.getElementById('theme'); if (b) b.textContent = name === 'light' ? 'Dark' : 'Light';
+  try { localStorage.setItem('cpsim-theme', name); } catch (e) {}
+}
+(function initTheme() {
+  let name = 'dark';
+  try { name = localStorage.getItem('cpsim-theme') || name; } catch (e) {}
+  const q = new URLSearchParams(location.search).get('theme');
+  if (q === 'light' || q === 'dark') name = q;
+  if (location.hash === '#light' || location.hash === '#dark') name = location.hash.slice(1);
+  setTheme(name);
+})();
+
 // ---------- Stage scaling ----------
 const stage = document.getElementById('stage');
-const compact = matchMedia('(max-width: 900px), (max-aspect-ratio: 1/1)'); // same query as the stacked layout in the CSS
-function fit() { const k = Math.min(innerWidth / 1600, innerHeight / 900); stage.style.transform = compact.matches ? '' : `scale(${k})`; }
+const phone = matchMedia('(max-width: 820px)');
+function fit() { if (phone.matches) { stage.style.transform = 'none'; return; } const k = Math.min(innerWidth / 1600, innerHeight / 900); stage.style.transform = `scale(${k})`; }
+phone.addEventListener && phone.addEventListener('change', () => { fit(); C1 = null; });
 addEventListener('resize', fit); fit();
 
 // ---------- UI ----------
@@ -364,33 +406,6 @@ $('go').onclick = () => {
 $('reset').onclick = () => { reset(); drawCharts(); };
 $('pmnote').innerHTML = `Event regression on 12 real shocks, 2019–2026: Brent's 12-week high rises <b>${ML.event_ols.a.toFixed(1)}% + ${ML.event_ols.b.toFixed(0)}% × traffic lost</b>, plus <b>${ML.event_ols.c.toFixed(0)}% × traffic lost</b> where there is no detour (Hormuz).`;
 $('speed').onclick = () => { speed = speed === 1 ? 2 : speed === 2 ? 4 : 1; $('speed').textContent = speed + '×'; };
-// Dark canvas colour -> light colour. rgba() values use the same table and keep their alpha.
-const LIGHT = {
-  '#0B1B30': '#EEF2F5', '#050D18': '#E6ECF1', '#142338': '#F9F8F3', '#27425F': '#C5CCD4', '#06101D': '#FFFFFF',
-  '#4FE3C1': '#2F6DB5', '#FFB547': '#C26A17', '#FF5C6C': '#8C1D4F', '#A3B6FF': '#23845F', '#2A0509': '#FFFFFF',
-  '#E6EDF5': '#1C2533', '#8DA1B9': '#667182', '#C9D5E3': '#3A4556',
-  '#F2F7FA': '#1C2533', '#7FD0FF': '#7B4FB5', '#C8F27A': '#8A7A12'
-};
-let light = false;
-function theme(c) {
-  if (!light || typeof c !== 'string') return c; // gradients pass through
-  const m = c.match(/^rgba\((\d+),\s*(\d+),\s*(\d+),\s*([^)]+)\)$/);
-  if (!m) return LIGHT[c.toUpperCase()] || c;
-  const to = LIGHT['#' + [m[1], m[2], m[3]].map(v => (+v).toString(16).padStart(2, '0')).join('').toUpperCase()];
-  return to ? `rgba(${[1, 3, 5].map(i => parseInt(to.slice(i, i + 2), 16)).join(',')},${m[4]})` : c;
-}
-// Theme every canvas colour in one place instead of at each draw call.
-for (const prop of ['fillStyle', 'strokeStyle', 'shadowColor']) {
-  const d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, prop);
-  Object.defineProperty(CanvasRenderingContext2D.prototype, prop, { ...d, set(v) { d.set.call(this, theme(v)); } });
-}
-const addStop = CanvasGradient.prototype.addColorStop;
-CanvasGradient.prototype.addColorStop = function (at, c) { addStop.call(this, at, theme(c)); };
-$('theme').onclick = () => {
-  light = document.documentElement.classList.toggle('light'); // the button names the theme you switch to
-  $('theme').textContent = light ? 'Dark' : 'Light';
-  $('theme').setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-};
 
 // Right panel rows
 const cpsEl = $('cps');
@@ -399,7 +414,7 @@ const cpsEl = $('cps');
   d.innerHTML = `<span class="nm">${CP[k].name}</span><span class="v"></span><div class="bar"><i></i><u></u></div>`;
   cpsEl.appendChild(d);
 });
-function statusColor(r) { return r > 1.12 ? '#A3B6FF' : r >= 0.9 ? '#4FE3C1' : r >= 0.5 ? '#FFB547' : '#FF5C6C'; }
+function statusColor(r) { return r > 1.12 ? PAL.busier : r >= 0.9 ? PAL.flow : r >= 0.5 ? PAL.reroute : PAL.blocked; }
 function ratios(tt) { return { H: at(model.r.H, tt), B: at(model.r.B, tt), S: at(model.r.S, tt), M: at(model.r.M, tt), C: at(model.r.C, tt), Cg: at(model.r.Cg, tt) }; }
 function updatePanel() {
   const wk = Math.floor(t);
@@ -419,7 +434,7 @@ function updatePanel() {
     const r = R[k], el = $('cp' + k);
     const pct = Math.round((r - 1) * 100);
     el.querySelector('.v').textContent = `${(CP[k].base * r).toFixed(1)}/day  ${pct > 0 ? '+' : pct < 0 ? '−' : '±'}${Math.abs(pct)}%`;
-    const i = el.querySelector('i'); i.style.width = Math.min(r / 2, 1) * 100 + '%'; i.style.background = theme(statusColor(r));
+    const i = el.querySelector('i'); i.style.width = Math.min(r / 2, 1) * 100 + '%'; i.style.background = statusColor(r);
   }
 }
 
@@ -519,24 +534,24 @@ function drawMap(now, R) {
   cx.clearRect(0, 0, 1600, 900);
   // sea gradient
   const g = cx.createRadialGradient(860, 300, 60, 860, 380, 900);
-  g.addColorStop(0, '#0B1B30'); g.addColorStop(1, '#050D18');
+  g.addColorStop(0, PAL.sea0); g.addColorStop(1, PAL.sea1);
   cx.fillStyle = g; cx.fillRect(0, 0, 1600, 900);
   // graticule
-  cx.strokeStyle = 'rgba(141,161,185,0.07)'; cx.lineWidth = 1;
+  cx.strokeStyle = A(PAL.grid, PAL.mapGridA); cx.lineWidth = 1;
   for (let x = 0; x <= 1600; x += 62) { cx.beginPath(); cx.moveTo(x, 0); cx.lineTo(x, 900); cx.stroke(); }
   for (let y = 0; y <= 900; y += 62) { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(1600, y); cx.stroke(); }
   // land
-  cx.fillStyle = '#142338'; cx.fill(land);
-  cx.strokeStyle = '#27425F'; cx.lineWidth = 0.8; cx.stroke(land);
+  cx.fillStyle = PAL.land; cx.fill(land);
+  cx.strokeStyle = PAL.landEdge; cx.lineWidth = 0.8; cx.stroke(land);
   // routes
   for (const k in routes) {
     const rt = routes[k]; const f = flowFactor(k, R);
     cx.beginPath(); rt.pts.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]));
-    cx.strokeStyle = f > 1.08 ? 'rgba(255,181,71,0.28)' : f < 0.5 ? 'rgba(255,92,108,0.16)' : 'rgba(79,227,193,0.16)';
+    cx.strokeStyle = f > 1.08 ? A(PAL.reroute, 0.35) : f < 0.5 ? A(PAL.blocked, 0.22) : A(PAL.flow, 0.25);
     cx.lineWidth = 1.4 + Math.min(f, 2) * 1.2; cx.setLineDash([4, 6]); cx.stroke(); cx.setLineDash([]);
   }
   // place labels
-  cx.font = '600 12px "IBM Plex Sans", sans-serif'; cx.fillStyle = 'rgba(230,237,245,0.55)'; cx.textAlign = 'center';
+  cx.font = '600 12px "IBM Plex Sans", sans-serif'; cx.fillStyle = A(PAL.ink, 0.55); cx.textAlign = 'center';
   const PL = GEO.places;
   cx.fillText('GULF EXPORTERS', PL.Gulf[0] - 24, PL.Gulf[1] + 36);
   cx.fillText('YANBU', PL.Yanbu[0] - 34, PL.Yanbu[1] + 4);
@@ -547,8 +562,8 @@ function drawMap(now, R) {
   for (const p of ships) {
     const rt = routes[p.k]; let [x, y, ang] = posAt(rt, p.s);
     if (p.lat) { x += -Math.sin(ang) * p.lat; y += Math.cos(ang) * p.lat; }
-    let col = p.extra ? '#FFB547' : '#4FE3C1';
-    if (p.state === 'held') col = '#FF5C6C';
+    let col = p.extra ? PAL.reroute : PAL.flow;
+    if (p.state === 'held') col = PAL.blocked;
     cx.save(); cx.translate(x, y); cx.rotate(ang); cx.globalAlpha = p.a;
     cx.shadowColor = col; cx.shadowBlur = 8; cx.fillStyle = col;
     cx.beginPath(); cx.moveTo(6, 0); cx.lineTo(2, 2.4); cx.lineTo(-5.5, 2.4); cx.lineTo(-5.5, -2.4); cx.lineTo(2, -2.4); cx.closePath(); cx.fill();
@@ -557,14 +572,14 @@ function drawMap(now, R) {
   // chokepoints
   for (const k in GEO.cps) {
     const [x, y] = GEO.cps[k]; const r = R[k]; const col = statusColor(r);
-    cx.beginPath(); cx.arc(x, y, 13, 0, Math.PI * 2); cx.fillStyle = 'rgba(6,16,29,0.85)'; cx.fill();
-    cx.lineWidth = 1; cx.strokeStyle = 'rgba(141,161,185,0.35)'; cx.stroke();
+    cx.beginPath(); cx.arc(x, y, 13, 0, Math.PI * 2); cx.fillStyle = PAL.node; cx.fill();
+    cx.lineWidth = 1; cx.strokeStyle = A(PAL.grid, 0.4); cx.stroke();
     cx.beginPath(); cx.arc(x, y, 13, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(r / 2, 1)); cx.strokeStyle = col; cx.lineWidth = 3.5; cx.stroke();
     cx.beginPath(); cx.arc(x, y, 3.5, 0, Math.PI * 2); cx.fillStyle = col; cx.fill();
     const lab = CP[k].short; const val = Math.round(r * 100) + '%';
     const lx = { H: 22, B: 20, S: -20, M: 20, C: 20 }[k], ly = { H: -6, B: 14, S: -14, M: 16, C: 6 }[k];
     cx.textAlign = lx > 0 ? 'left' : 'right';
-    cx.font = '700 15px "Archivo", sans-serif'; cx.fillStyle = '#E6EDF5'; cx.fillText(lab.toUpperCase(), x + lx, y + ly);
+    cx.font = '700 15px "Archivo", sans-serif'; cx.fillStyle = PAL.ink; cx.fillText(lab.toUpperCase(), x + lx, y + ly);
     cx.font = '500 13px "IBM Plex Mono", monospace'; cx.fillStyle = col; cx.fillText(val + ' of normal', x + lx, y + ly + 16);
   }
   // shockwave and tags at every target
@@ -575,14 +590,14 @@ function drawMap(now, R) {
       if (age < 2.6) for (let i = 0; i < 3; i++) {
         const a = age - i * 0.35; if (a < 0) continue;
         cx.beginPath(); cx.arc(x, y, 14 + a * 70, 0, Math.PI * 2);
-        cx.strokeStyle = `rgba(255,92,108,${Math.max(0, 0.7 - a * 0.3)})`; cx.lineWidth = 2; cx.stroke();
+        cx.strokeStyle = A(PAL.blocked, Math.max(0, 0.7 - a * 0.3)); cx.lineWidth = 2; cx.stroke();
       }
       if (t >= 0 && t < sc.dur + 0.5) {
         const txt = { scare: 'SECURITY ALERT', blockage: 'BLOCKED', diversion: 'SHIPS DIVERTING', closure: 'CLOSED' }[sc.type];
         cx.font = '800 13px "Archivo", sans-serif'; const w = cx.measureText(txt).width + 16;
         const cxp = x + ({ H: -30, B: -60, S: 50, M: 0, C: 0 }[k] || 0); const bx = cxp - w / 2, by = y + ({ H: -48, B: -12, S: -46, M: 26, C: 30 }[k] || -46);
-        cx.fillStyle = '#FF5C6C'; cx.beginPath(); cx.roundRect(bx, by, w, 22, 4); cx.fill();
-        cx.fillStyle = '#2A0509'; cx.textAlign = 'center'; cx.fillText(txt, cxp, by + 15);
+        cx.fillStyle = PAL.blocked; cx.beginPath(); cx.roundRect(bx, by, w, 22, 4); cx.fill();
+        cx.fillStyle = PAL.onBlocked; cx.textAlign = 'center'; cx.fillText(txt, cxp, by + 15);
       }
     }
   }
@@ -590,23 +605,23 @@ function drawMap(now, R) {
 
 // ---------- Charts ----------
 function setupCanvas(c) {
+  if (!c.clientWidth || !c.clientHeight) return [c.getContext('2d'), 0, 0];
   const r = c.getBoundingClientRect(); const k = 2;
   c.width = c.clientWidth * k; c.height = c.clientHeight * k;
   const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); return [g, c.clientWidth, c.clientHeight];
 }
 let C1, C2;
-addEventListener('resize', () => { C1 = null; }); // chart size changes with the window or phone rotation
 function chartFrame(g, W, H, title, yMin, yMax, ticks, fmt) {
   const L = 44, Rr = 10, T = 40, B = 24;
   g.clearRect(0, 0, W, H);
-  g.font = '700 12px "Archivo", sans-serif'; g.fillStyle = '#8DA1B9'; g.textAlign = 'left';
+  g.font = '700 12px "Archivo", sans-serif'; g.fillStyle = PAL.muted; g.textAlign = 'left';
   g.fillText(title.toUpperCase(), 0, 13);
   const X = w => L + (w - WEEKS0) / (WEEKS1 - WEEKS0) * (W - L - Rr);
   const Y = v => T + (1 - (v - yMin) / (yMax - yMin)) * (H - T - B);
   // event span
-  g.fillStyle = 'rgba(255,92,108,0.08)'; g.fillRect(X(0), T, X(Math.min(sc.dur, WEEKS1)) - X(0), H - T - B);
+  g.fillStyle = A(PAL.blocked, 0.08); g.fillRect(X(0), T, X(Math.min(sc.dur, WEEKS1)) - X(0), H - T - B);
   g.font = '11px "IBM Plex Mono", monospace'; g.textAlign = 'right';
-  ticks.forEach(v => { const y = Y(v); g.strokeStyle = 'rgba(141,161,185,0.13)'; g.lineWidth = 1; g.beginPath(); g.moveTo(L, y); g.lineTo(W - Rr, y); g.stroke(); g.fillStyle = '#8DA1B9'; g.fillText(fmt(v), L - 6, y + 4); });
+  ticks.forEach(v => { const y = Y(v); g.strokeStyle = A(PAL.grid, PAL.gridA); g.lineWidth = 1; g.beginPath(); g.moveTo(L, y); g.lineTo(W - Rr, y); g.stroke(); g.fillStyle = PAL.muted; g.fillText(fmt(v), L - 6, y + 4); });
   g.textAlign = 'center';
   [-4, 0, 4, 8, 12, 16, 20, 24].forEach(w => g.fillText(w === 0 ? 'event' : (w > 0 ? '+' : '') + w + 'w', X(w), H - 6));
   return { X, Y, L, T, B, W, H };
@@ -621,7 +636,8 @@ function line(g, F, vals, start, col, dash, upto, width) {
   g.stroke(); g.restore();
 }
 function drawCharts() {
-  if (!C1) { C1 = setupCanvas($('c1')); C2 = setupCanvas($('c2')); }
+  if (!C1 || !C1[1] || !C2[1]) { C1 = setupCanvas($('c1')); C2 = setupCanvas($('c2')); }
+  if (!C1[1] || !C2[1]) return;
   const P = PRESETS.find(p => p.id === sc.preset);
   const act = P && ACTUAL[P.id];
   const actStart = P ? WEEKS0 - P.shift : WEEKS0;
@@ -635,36 +651,36 @@ function drawCharts() {
     const step = hi - lo > 60 ? 20 : hi - lo > 25 ? 10 : 5;
     const ticks = []; for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
     const F = chartFrame(g, W, H, 'Brent crude, US$ per barrel', lo, hi, ticks, v => '$' + v);
-    if (act) line(g, F, actP, actStart, 'rgba(255,181,71,0.6)', [4, 4], null, 1.6);
-    line(g, F, pr, WEEKS0, 'rgba(255,181,71,0.25)', [], null, 2);
-    line(g, F, pr, WEEKS0, '#FFB547', [], t, 2.6);
-    playhead(g, F, at(pr, t), '#FFB547');
-    legend(g, W, [['#FFB547', 'event regression', false]].concat(act ? [['rgba(255,181,71,0.75)', 'actual (weekly avg)', true]] : []));
+    if (act) line(g, F, actP, actStart, A(PAL.reroute, 0.65), [4, 4], null, 1.6);
+    line(g, F, pr, WEEKS0, A(PAL.reroute, 0.25), [], null, 2);
+    line(g, F, pr, WEEKS0, PAL.reroute, [], t, 2.6);
+    playhead(g, F, at(pr, t), PAL.reroute);
+    legend(g, W, [[PAL.reroute, 'event regression', false]].concat(act ? [[A(PAL.reroute, 0.75), 'actual (weekly avg)', true]] : []));
   }
   // Chart 2: traffic
   {
     const [g, W, H] = C2;
-    const TCOL = ['#4FE3C1', '#F2F7FA', '#7FD0FF', '#C8F27A'];
+    const TCOL = [PAL.flow, PAL.t2, PAL.t3, PAL.t4];
     const tg = sc.targets.filter(k => k !== 'C');
     const cape = model.r.C.map(v => v * 100);
     const F = chartFrame(g, W, H, 'Tankers, % of normal', 0, 220, [0, 50, 100, 150, 200], v => v + '%');
-    if (act) { line(g, F, act.traffic, actStart, 'rgba(79,227,193,0.6)', [4, 4], null, 1.6); line(g, F, act.cape, actStart, 'rgba(163,182,255,0.5)', [4, 4], null, 1.4); }
-    line(g, F, cape, WEEKS0, 'rgba(163,182,255,0.22)', [], null, 2);
-    line(g, F, cape, WEEKS0, '#A3B6FF', [], t, 2.2);
+    if (act) { line(g, F, act.traffic, actStart, A(PAL.flow, 0.65), [4, 4], null, 1.6); line(g, F, act.cape, actStart, A(PAL.busier, 0.55), [4, 4], null, 1.4); }
+    line(g, F, cape, WEEKS0, A(PAL.busier, 0.22), [], null, 2);
+    line(g, F, cape, WEEKS0, PAL.busier, [], t, 2.2);
     tg.forEach((k, i) => {
       const tr = model.r[k].map(v => v * 100);
-      line(g, F, tr, WEEKS0, 'rgba(230,237,245,0.14)', [], null, 2);
+      line(g, F, tr, WEEKS0, A(PAL.ink, 0.14), [], null, 2);
       line(g, F, tr, WEEKS0, TCOL[i % 4], [], t, 2.4);
       playhead(g, F, at(tr, t), TCOL[i % 4]);
     });
-    if (!tg.length) playhead(g, F, at(cape, t), '#A3B6FF');
-    legend(g, W, tg.map((k, i) => [TCOL[i % 4], CP[k].short, false]).concat([['#A3B6FF', 'Cape', false]]).concat(act ? [['rgba(230,237,245,0.6)', 'actual', true]] : []));
+    if (!tg.length) playhead(g, F, at(cape, t), PAL.busier);
+    legend(g, W, tg.map((k, i) => [TCOL[i % 4], CP[k].short, false]).concat([[PAL.busier, 'Cape', false]]).concat(act ? [[A(PAL.ink, 0.6), 'actual', true]] : []));
   }
 }
 function playhead(g, F, v, col) {
   const x = F.X(Math.min(Math.max(t, WEEKS0), WEEKS1));
-  g.strokeStyle = 'rgba(230,237,245,0.35)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, F.T); g.lineTo(x, F.H - F.B); g.stroke();
-  g.beginPath(); g.arc(x, F.Y(v), 4.5, 0, Math.PI * 2); g.fillStyle = col; g.fill(); g.strokeStyle = '#06101D'; g.lineWidth = 2; g.stroke();
+  g.strokeStyle = A(PAL.ink, 0.35); g.lineWidth = 1; g.beginPath(); g.moveTo(x, F.T); g.lineTo(x, F.H - F.B); g.stroke();
+  g.beginPath(); g.arc(x, F.Y(v), 4.5, 0, Math.PI * 2); g.fillStyle = col; g.fill(); g.strokeStyle = PAL.bg; g.lineWidth = 2; g.stroke();
 }
 function legend(g, W, items) {
   g.font = (items.length > 4 ? '11px' : '12px') + ' "IBM Plex Sans", sans-serif'; g.textAlign = 'left';
@@ -672,7 +688,7 @@ function legend(g, W, items) {
   let x = W - 10;
   for (let i = items.length - 1; i >= 0; i--) {
     const [c, txt, dash] = items[i]; const w = g.measureText(txt).width; x -= w;
-    g.fillStyle = '#C9D5E3'; g.fillText(txt, x, 31); x -= gap;
+    g.fillStyle = PAL.soft; g.fillText(txt, x, 31); x -= gap;
     g.strokeStyle = c; g.lineWidth = 2.4; g.setLineDash(dash ? [4, 3] : []); g.beginPath(); g.moveTo(x, 27); g.lineTo(x + seg, 27); g.stroke(); g.setLineDash([]); x -= 10;
   }
 }
@@ -695,10 +711,12 @@ function frame(now) {
   drawCharts();
   requestAnimationFrame(frame);
 }
-if (new URLSearchParams(location.search).get('theme') === 'light') $('theme').click(); // the link shown on slide 15
 setScenario({ targets: ['H'], type: 'closure', sev: 97, dur: 26, preset: 'E12' }, true);
 warm();
 document.fonts && document.fonts.ready.then(() => { C1 = null; drawCharts(); });
+if (window.ResizeObserver) { const ro = new ResizeObserver(() => { C1 = null; }); document.querySelectorAll('.chart').forEach(el => ro.observe(el)); }
+addEventListener('orientationchange', () => { C1 = null; fit(); });
+$('theme').onclick = () => { setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); };
 requestAnimationFrame(frame);
 </script>
 </body>
